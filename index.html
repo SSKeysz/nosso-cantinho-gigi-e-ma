@@ -296,7 +296,6 @@ body.sober .hearts{display:none}
 .apology .letter{background:#f3ebe7}
 .apology .letter p.rv{opacity:0;transform:translateY(8px);transition:opacity .9s ease,transform .9s ease}
 .apology .letter p.rv.in{opacity:1;transform:none}
-.apol-photos h3{color:var(--gold);text-align:center;font-weight:400;font-size:1.5rem;margin:3rem 0 1.2rem}
 @media (prefers-reduced-motion:reduce){.apology .letter p.rv{transition:none}}
 /* ===== seta "Aba nova" ===== */
 #newtip{position:fixed;z-index:7;pointer-events:none;animation:ntbob 1.2s ease-in-out infinite}
@@ -457,15 +456,12 @@ body.sober .hearts{display:none}
     <p>Também percebo que errei quando eu ficava chateado quando o Gago explicava as coisas pra ela, porque eu queria ajudar ela, mas se o Gago explicava melhor, de um jeito que ela entende melhor, eu deveria não ter ficado chateado, porque eu estaria ajudando ela se tivesse deixado o Gago explicar sem eu ter ficado chateado, por mais que não foi na maldade, porque eu só queria ajudar, foi imaturo da minha parte, sem necessidade disso.</p>
     <p>Também vejo que era imaturo no sentido de que relacionamento é na base da conversa, e eu guardava pra mim, e depois de 1 dia, ou 2 dias chateado aí que eu falava, e isso não é bom pra um relacionamento, já que tudo se resolve conversando.</p>
     <p>E eu percebi que eu disse um dia pra ela coisas que me “incomodava” nela, mas eu percebi que não me incomodava de verdade, eu vi que na verdade eu gostava, porque é o jeitinho dela, o jeitinho que eu conheci e me apaixonei e que hoje faz uma falta imensa na minha vida.</p>
-    <p>Hoje eu reconheço que errei. Era meu primeiro relacionamento e dei meu máximo pra tratar ela do jeito que ela merece, como uma princesa, mas isso não justifica que o que eu fiz foi errado. Mas pelo menos hoje eu vejo meu erro, e não erraria nisso de novo, eu aprendi com tudo isso e hoje faria diferente, porque eu quero que seja ela. E isso de certa forma me deixa bem mal, porque eu penso que se eu tivesse percebido esses erros antes, talvez ela estaria comigo agora, então eu me culpo.</p>
+    <p>Vejo também que errei em sempre fazer tempestade em copo d’água e em comparar relacionamentos, como por exemplo de dormir juntos, eu vejo que eu forcei a barra, porque isso não é algo de se pensar estando junto há 1 mês, e a mãe dela não deixava e tals, e hoje eu vejo que tinha que ter vivido o momento e ter deixado rolar, sem questionar se no futuro iríamos dormir juntos ou não, e vejo também que se não fôssemos dormir juntos, ok, sem problemas, também errei em quando ela vinha conversar comigo e eu dizia que tava tudo bem, e quando ela tentava de novo eu falava “ah não, você tá certa, tudo bem”, sem conversar de verdade, sendo que um relacionamento é construído na base da conversa, a base de um relacionamento é a conversa.</p>
+    <p>Hoje eu reconheço que errei. Era meu primeiro relacionamento e dei meu máximo pra tratar ela do jeito que ela merece, como uma princesa, mas isso não justifica que o que eu fiz foi errado. Mas pelo menos hoje eu vejo meu erro, e não erraria nisso de novo, eu aprendi com tudo isso e hoje faria diferente, porque eu quero que seja ela. E isso de certa forma me deixa bem mal, porque eu penso que se eu tivesse percebido esses erros antes, talvez ela estaria comigo agora, então eu me culpo, mas não tem o que eu possa fazer, mas aprendi com os meus erros.</p>
     <p>Eu também não achei certo a Ana ficar só do meu lado, sendo que ela é amiga da Giovana, deveria ter dado apoio pra Giovana, mas eu não tinha controle da situação, e disse inúmeras vezes pra ela não excluir a Giovana e conversar com a Giovana, dar apoio pra Giovana porque elas são amigas.</p>
     <p>Ela fazia tão bem pra mim, eu me sentia completo com ela, porque eu via um futuro com ela. Eu queria ser o homem que ela se orgulhasse, de dar flores em qualquer dia, carregar as compras do shopping, fazer compras com ela, sempre apoiar ela, ajudar ela sempre que ela precisar, casar com ela. Eu imaginava ela daqui a 10 anos saindo com a Maria, indo pro shopping, fazendo compras, e quando ela chegasse à casa arrumada, porque eu arrumei, ela ia poder chegar e descansar, assistir filme comigo. Também imaginava a gente indo pra igreja aos domingos, imaginava a gente cozinhando juntos, enfeitando nossa casa pro Natal juntos, ia ser mágico. Agora é como se eu tivesse perdido uma parte de mim e do meu futuro, eu realmente queria algo sério com ela, não apenas algo passageiro.</p>
     <p>E eu ainda oro por ela, pela família dela, que dê tudo certo na vida dela, e ainda oro por nós e peço que seja feita a vontade Dele, mas não vou mentir que peço também pra que Ele ouça meu coração. E eu percebi que eu amo ela de corpo e alma, porque eu amei ela antes mesmo de andar de mãos dadas com ela, antes mesmo de abraçar ela, antes mesmo de beijar ela, antes mesmo de tocar ela, eu amei ela por quem ela é, e não vou mentir que ainda amo!!</p>
     <p>Eu aprendi com meus erros e não faria isso de novo, e sei que ela não quer mais nada, e por mais que doa, eu tenho que respeitar a decisão dela.</p>
-  </div>
-  <div class="apol-photos" id="apPhotos" hidden>
-    <h3>Momentos que eu guardo</h3>
-    <div class="pols" id="apPols"></div>
   </div>
 </section>
 </div>
@@ -671,7 +667,7 @@ body.sober .hearts{display:none}
     b.addEventListener('click', function(){
       Array.prototype.forEach.call(tabs, function(t){ t.setAttribute('aria-selected', t===b); });
       ['hist','mom','lug','son','des'].forEach(function(k){ $('p-'+k).classList.toggle('on', k===b.getAttribute('data-tab')); });
-      var tk = b.getAttribute('data-tab'); document.body.classList.toggle('sober', tk==='des'); if(tk==='des'){ loadApologyPhotos(); }
+      var tk = b.getAttribute('data-tab'); document.body.classList.toggle('sober', tk==='des');
       window.scrollTo({top:0,behavior:'auto'});
     });
   });
@@ -1119,7 +1115,7 @@ body.sober .hearts{display:none}
   drawDreams();
   sb('album_dreams?select=*&order=created_at.asc').then(function(rows){ DR = (rows||[]).map(function(x){ return {id:x.id, kind:x.kind==='sonho'?'sonho':'lugar', title:x.title, note:x.note||'', done:!!x.done, done_at:x.done_at||null}; }); drawDreams(); })
     .catch(function(){ $('drCount').textContent = 'Não consegui carregar a lista agora.'; });
-  // ===== aba Desculpas: texto aparece devagar + fotos do álbum =====
+  // ===== aba Desculpas: texto aparece devagar =====
   (function(){
     var ps = document.querySelectorAll('.apology .letter p');
     if('IntersectionObserver' in window && !still){
@@ -1128,29 +1124,6 @@ body.sober .hearts{display:none}
       window.addEventListener('scroll', function(){ Array.prototype.forEach.call(ps, function(p){ if(!p.classList.contains('in') && p.getBoundingClientRect().top < window.innerHeight){ p.classList.add('in'); } }); }, {passive:true});
     }
   })();
-  var apLoaded = false;
-  function loadApologyPhotos(){
-    if(apLoaded){ return; } apLoaded = true;
-    sb('album_items?select=id,date,place&order=date.asc').then(function(rows){
-      rows = rows || []; if(!rows.length){ return null; }
-      var n = Math.min(6, rows.length), ids = [];
-      for(var k=0;k<n;k++){ var id = rows[Math.round(k*(rows.length-1)/Math.max(1,n-1))].id; if(ids.indexOf(id)<0){ ids.push(id); } }
-      var list = '('+ids.map(function(x){ return '"'+x+'"'; }).join(',')+')';
-      return sb('album_items?select=*&order=date.asc&id=in.'+encodeURIComponent(list));
-    }).then(function(rows){
-      if(!rows || !rows.length){ return; }
-      var items = rows.map(fromRow), box = $('apPols'); box.textContent = '';
-      items.forEach(function(x,ix){
-        var e = document.createElement('div'); e.className = 'pol'; e.style.setProperty('--r', x.r+'deg');
-        var im = new Image(); im.src = x.img; im.alt = x.place;
-        var sm = document.createElement('small'); sm.textContent = fmt(x.date).slice(0,5) + '/' + x.date.slice(2,4) + (x.place ? ' · '+x.place : '');
-        e.appendChild(tapeEl()); e.appendChild(im); e.appendChild(sm);
-        e.addEventListener('click', function(){ viewList(items,ix); });
-        box.appendChild(e);
-      });
-      $('apPhotos').hidden = false;
-    }).catch(function(){ apLoaded = false; });
-  }
   // ===== seta "Aba nova" (some no primeiro toque na tela) =====
   function showNewTip(){
     var KEY = 'tipDesculpas1', seen = false;
