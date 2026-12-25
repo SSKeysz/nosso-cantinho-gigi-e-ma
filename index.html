@@ -614,12 +614,29 @@ input.vbar{display:block;width:100%;padding:0;margin:0;border:0;background:none;
     try{ AC = new C(); var node = AC.createMediaElementSource(song); gain = AC.createGain(); node.connect(gain); gain.connect(AC.destination); }
     catch(e){ AC = null; gain = null; }
   }
+  var gTarget = 1, duck = 1, duckPaused = false;
   function setGain(v,secs){
+    gTarget = v; var e = v*duck;
     if(gain){
       var t = AC.currentTime; gain.gain.cancelScheduledValues(t); gain.gain.setValueAtTime(gain.gain.value, t);
-      if(secs>0){ gain.gain.linearRampToValueAtTime(v, t+secs); } else { gain.gain.setValueAtTime(v, t); }
-    } else { try{ song.volume = v; }catch(e){} }
+      if(secs>0){ gain.gain.linearRampToValueAtTime(e, t+secs); } else { gain.gain.setValueAtTime(e, t); }
+    } else { try{ song.volume = e; }catch(x){} }
   }
+  // abaixa a música (som ambiente) enquanto um áudio de voz toca, e devolve depois
+  function setDuck(d){
+    duck = d; var e = gTarget*duck;
+    if(gain){
+      var t = AC.currentTime; gain.gain.cancelScheduledValues(t); gain.gain.setValueAtTime(gain.gain.value, t);
+      gain.gain.linearRampToValueAtTime(e, t+0.7);
+    } else {
+      try{ song.volume = e; }catch(x){}
+      if(d<1 && playing && Math.abs(song.volume-e)>0.02){ song.pause(); duckPaused = true; }
+      if(d>=1 && duckPaused){ duckPaused = false; kick(); }
+    }
+  }
+  var duckT = null;
+  function duckOn(){ clearTimeout(duckT); setDuck(0.12); }
+  function duckOff(){ clearTimeout(duckT); duckT = setTimeout(function(){ setDuck(1); }, 350); }
   function renderSongs(){
     var box = $('songs'); box.textContent = '';
     SONGS.forEach(function(sg,i){
@@ -1189,7 +1206,6 @@ input.vbar{display:block;width:100%;padding:0;margin:0;border:0;background:none;
       btn.addEventListener('click', function(){
         if(vcur===i && !voice.paused){ voice.pause(); return; }
         if(vcur!==i){ vreset(vcur); vcur = i; voice.src = v.src; }
-        if(playing){ song.pause(); }
         var r = voice.play(); if(r && r.catch){ r.catch(function(){ time.textContent = 'Não consegui tocar esse áudio.'; }); }
       });
       bar.addEventListener('input', function(){ if(vcur===i && voice.duration){ voice.currentTime = bar.value/1000*voice.duration; } });
@@ -1207,12 +1223,11 @@ input.vbar{display:block;width:100%;padding:0;margin:0;border:0;background:none;
       a.src = v.src;
     });
   }
-  voice.addEventListener('play', function(){ voice.playbackRate = vrate; var c = vcards[vcur]; if(c){ c.el.classList.add('on'); c.btn.textContent = '❚❚'; } });
-  voice.addEventListener('pause', function(){ var c = vcards[vcur]; if(c){ c.btn.textContent = '▶\uFE0E'; } });
+  voice.addEventListener('play', function(){ duckOn(); voice.playbackRate = vrate; var c = vcards[vcur]; if(c){ c.el.classList.add('on'); c.btn.textContent = '❚❚'; } });
+  voice.addEventListener('pause', function(){ duckOff(); var c = vcards[vcur]; if(c){ c.btn.textContent = '▶\uFE0E'; } });
   voice.addEventListener('timeupdate', function(){ var c = vcards[vcur]; if(c && voice.duration){ c.bar.value = Math.round(voice.currentTime/voice.duration*1000); c.time.textContent = mmss(voice.currentTime)+' / '+mmss(voice.duration); } });
-  voice.addEventListener('ended', function(){ var i = vcur; vreset(i); });
-  voice.addEventListener('error', function(){ var c = vcards[vcur]; if(c){ c.time.textContent = 'Não encontrei esse áudio.'; c.btn.textContent = '▶\uFE0E'; c.el.classList.remove('on'); } });
-  song.addEventListener('play', function(){ if(!voice.paused){ voice.pause(); } });
+  voice.addEventListener('ended', function(){ duckOff(); var i = vcur; vreset(i); });
+  voice.addEventListener('error', function(){ duckOff(); var c = vcards[vcur]; if(c){ c.time.textContent = 'Não encontrei esse áudio.'; c.btn.textContent = '▶\uFE0E'; c.el.classList.remove('on'); } });
 })();
 </script>
 </body>
