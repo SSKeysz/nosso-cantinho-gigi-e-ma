@@ -314,6 +314,9 @@ body.sober .hearts{display:none}
 .vt{color:var(--gold);font-size:1.15rem;line-height:1.2;margin-bottom:.2rem}
 input.vbar{display:block;width:100%;padding:0;margin:0;border:0;background:none;border-radius:0;accent-color:var(--gold);height:1.3rem}
 .vtime{font-size:.95rem;opacity:.8}
+.vspeed{flex:none;min-width:3.4rem;padding:.3rem .6rem;font-size:1rem;line-height:1;border-color:var(--gold);color:var(--gold)}
+.vspeed:hover,.vspeed:focus-visible,.vspeed.fast{background:var(--gold);color:var(--night)}
+@media (hover:none){.vspeed:hover{background:none;color:var(--gold)}.vspeed.fast:hover{background:var(--gold);color:var(--night)}}
 </style>
 </head>
 <body>
@@ -1166,7 +1169,7 @@ input.vbar{display:block;width:100%;padding:0;margin:0;border:0;background:none;
     document.addEventListener('pointerdown', done, true);
   }
   // ===== áudios da aba Desculpas =====
-  var voice = new Audio(), vcur = -1, vcards = [], vmeta = false;
+  var voice = new Audio(), vcur = -1, vcards = [], vmeta = false, vrate = 1, RATES = [1,1.5,2];
   voice.preload = 'metadata';
   function mmss(x){ if(!isFinite(x)){ return '0:00'; } x = Math.max(0,Math.floor(x)); return Math.floor(x/60)+':'+('0'+(x%60)).slice(-2); }
   function vreset(i){ var c = vcards[i]; if(!c){ return; } c.el.classList.remove('on'); c.btn.textContent = '▶\uFE0E'; c.bar.value = 0; c.time.textContent = '0:00' + (c.dur ? ' / '+mmss(c.dur) : ''); }
@@ -1179,8 +1182,10 @@ input.vbar{display:block;width:100%;padding:0;margin:0;border:0;background:none;
       var t = document.createElement('div'); t.className = 'vt'; t.textContent = v.title;
       var bar = document.createElement('input'); bar.type = 'range'; bar.className = 'vbar'; bar.min = 0; bar.max = 1000; bar.value = 0; bar.setAttribute('aria-label','Posição do áudio');
       var time = document.createElement('div'); time.className = 'vtime'; time.textContent = '0:00';
-      info.appendChild(t); info.appendChild(bar); info.appendChild(time); el.appendChild(btn); el.appendChild(info); box.appendChild(el);
-      vcards.push({el:el, btn:btn, bar:bar, time:time, dur:0});
+      var spd = document.createElement('button'); spd.type = 'button'; spd.className = 'vspeed'; spd.textContent = '1x'; spd.setAttribute('aria-label','Velocidade do áudio');
+      info.appendChild(t); info.appendChild(bar); info.appendChild(time); el.appendChild(btn); el.appendChild(info); el.appendChild(spd); box.appendChild(el);
+      spd.addEventListener('click', function(){ vrate = RATES[(RATES.indexOf(vrate)+1)%RATES.length]; applyRate(); });
+      vcards.push({el:el, btn:btn, bar:bar, time:time, dur:0, spd:spd});
       btn.addEventListener('click', function(){
         if(vcur===i && !voice.paused){ voice.pause(); return; }
         if(vcur!==i){ vreset(vcur); vcur = i; voice.src = v.src; }
@@ -1190,6 +1195,10 @@ input.vbar{display:block;width:100%;padding:0;margin:0;border:0;background:none;
       bar.addEventListener('input', function(){ if(vcur===i && voice.duration){ voice.currentTime = bar.value/1000*voice.duration; } });
     });
   })();
+  function applyRate(){
+    voice.defaultPlaybackRate = vrate; voice.playbackRate = vrate;
+    vcards.forEach(function(c){ c.spd.textContent = String(vrate).replace('.',',')+'x'; c.spd.classList.toggle('fast', vrate>1); });
+  }
   function loadVoiceMeta(){
     if(vmeta){ return; } vmeta = true;
     VOICES.forEach(function(v,i){
@@ -1198,7 +1207,7 @@ input.vbar{display:block;width:100%;padding:0;margin:0;border:0;background:none;
       a.src = v.src;
     });
   }
-  voice.addEventListener('play', function(){ var c = vcards[vcur]; if(c){ c.el.classList.add('on'); c.btn.textContent = '❚❚'; } });
+  voice.addEventListener('play', function(){ voice.playbackRate = vrate; var c = vcards[vcur]; if(c){ c.el.classList.add('on'); c.btn.textContent = '❚❚'; } });
   voice.addEventListener('pause', function(){ var c = vcards[vcur]; if(c){ c.btn.textContent = '▶\uFE0E'; } });
   voice.addEventListener('timeupdate', function(){ var c = vcards[vcur]; if(c && voice.duration){ c.bar.value = Math.round(voice.currentTime/voice.duration*1000); c.time.textContent = mmss(voice.currentTime)+' / '+mmss(voice.duration); } });
   voice.addEventListener('ended', function(){ var i = vcur; vreset(i); });
