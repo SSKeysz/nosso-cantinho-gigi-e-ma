@@ -304,6 +304,16 @@ body.sober .hearts{display:none}
 .tabs button.tip-on{box-shadow:0 0 0 3px #f4dba555}
 @keyframes ntbob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
 @media (prefers-reduced-motion:reduce){#newtip{animation:none}}
+/* ===== áudios (aba Desculpas) ===== */
+.voices{margin:0 0 1.8rem}
+.vcard{display:flex;align-items:center;gap:.9rem;padding:.8rem 1rem;border:1px solid #f4dba544;border-radius:14px;background:#ffffff08;margin-bottom:.7rem}
+.vplay{flex:none;width:3rem;height:3rem;border-radius:50%;padding:0;font-size:1.1rem;line-height:1;border-color:var(--gold);color:var(--gold);display:grid;place-items:center}
+.vplay:hover,.vplay:focus-visible,.vcard.on .vplay{background:var(--gold);color:var(--night)}
+@media (hover:none){.vplay:hover{background:none;color:var(--gold)}.vcard.on .vplay:hover{background:var(--gold);color:var(--night)}}
+.vinfo{flex:1;min-width:0}
+.vt{color:var(--gold);font-size:1.15rem;line-height:1.2;margin-bottom:.2rem}
+input.vbar{display:block;width:100%;padding:0;margin:0;border:0;background:none;border-radius:0;accent-color:var(--gold);height:1.3rem}
+.vtime{font-size:.95rem;opacity:.8}
 </style>
 </head>
 <body>
@@ -451,6 +461,7 @@ body.sober .hearts{display:none}
 <section class="apology">
   <h2>Meu sincero pedido de desculpas</h2>
   <div class="apol-line" aria-hidden="true"></div>
+  <div class="voices" id="voices"></div>
   <div class="letter">
     <p>Desde que terminamos eu ando pensando o que eu poderia ter feito melhor, o que poderia ter ocasionado no término, e eu reconheço que errei em algumas partes, como por exemplo: errei em ficar chateado com ela quando ela deu um simples abraço na Ana e eu achei que ela estava dando mais atenção pra Ana (e mesmo se tivesse naquele momento dando mais atenção pra Ana, eu não deveria ter visto problema, afinal as duas são amigas).</p>
     <p>Também percebo que errei quando eu ficava chateado quando o Gago explicava as coisas pra ela, porque eu queria ajudar ela, mas se o Gago explicava melhor, de um jeito que ela entende melhor, eu deveria não ter ficado chateado, porque eu estaria ajudando ela se tivesse deixado o Gago explicar sem eu ter ficado chateado, por mais que não foi na maldade, porque eu só queria ajudar, foi imaturo da minha parte, sem necessidade disso.</p>
@@ -459,7 +470,7 @@ body.sober .hearts{display:none}
     <p>Vejo também que errei em sempre fazer tempestade em copo d’água e em comparar relacionamentos, como por exemplo de dormir juntos, eu vejo que eu forcei a barra, porque isso não é algo de se pensar estando junto há 1 mês, e a mãe dela não deixava e tals, e hoje eu vejo que tinha que ter vivido o momento e ter deixado rolar, sem questionar se no futuro iríamos dormir juntos ou não, e vejo também que se não fôssemos dormir juntos, ok, sem problemas, também errei em quando ela vinha conversar comigo e eu dizia que tava tudo bem, e quando ela tentava de novo eu falava “ah não, você tá certa, tudo bem”, sem conversar de verdade, sendo que um relacionamento é construído na base da conversa, a base de um relacionamento é a conversa.</p>
     <p>Hoje eu reconheço que errei. Era meu primeiro relacionamento e dei meu máximo pra tratar ela do jeito que ela merece, como uma princesa, mas isso não justifica que o que eu fiz foi errado. Mas pelo menos hoje eu vejo meu erro, e não erraria nisso de novo, eu aprendi com tudo isso e hoje faria diferente, porque eu quero que seja ela. E isso de certa forma me deixa bem mal, porque eu penso que se eu tivesse percebido esses erros antes, talvez ela estaria comigo agora, então eu me culpo, mas não tem o que eu possa fazer, mas aprendi com os meus erros.</p>
     <p>Eu também não achei certo a Ana ficar só do meu lado, sendo que ela é amiga da Giovana, deveria ter dado apoio pra Giovana, mas eu não tinha controle da situação, e disse inúmeras vezes pra ela não excluir a Giovana e conversar com a Giovana, dar apoio pra Giovana porque elas são amigas.</p>
-    <p>Ela fazia tão bem pra mim, eu me sentia completo com ela, porque eu via um futuro com ela. Eu queria ser o homem que ela se orgulhasse, de dar flores em qualquer dia, carregar as compras do shopping, fazer compras com ela, sempre apoiar ela, ajudar ela sempre que ela precisar, casar com ela. Eu imaginava ela daqui a 10 anos saindo com a Maria, indo pro shopping, fazendo compras, e quando ela chegasse à casa arrumada, porque eu arrumei, ela ia poder chegar e descansar, assistir filme comigo. Também imaginava a gente indo pra igreja aos domingos,a gente vendo o nascer do sol juntos na praia,o pedido de namoro eu pensava e ja imaginava cada detalhezinho pra ser inesquecivel, imaginava a gente cozinhando juntos, enfeitando nossa casa pro Natal juntos, ia ser mágico. Agora é como se eu tivesse perdido uma parte de mim e do meu futuro, eu realmente queria algo sério com ela, não apenas algo passageiro.</p>
+    <p>Ela fazia tão bem pra mim, eu me sentia completo com ela, porque eu via um futuro com ela. Eu queria ser o homem que ela se orgulhasse, de dar flores em qualquer dia, carregar as compras do shopping, fazer compras com ela, sempre apoiar ela, ajudar ela sempre que ela precisar, casar com ela. Eu imaginava ela daqui a 10 anos saindo com a Maria, indo pro shopping, fazendo compras, e quando ela chegasse à casa arrumada, porque eu arrumei, ela ia poder chegar e descansar, assistir filme comigo. Também imaginava a gente indo pra igreja aos domingos, a gente vendo o nascer do sol juntos na praia, o pedido de namoro eu pensava e já imaginava cada detalhezinho pra ser inesquecível, imaginava a gente cozinhando juntos, enfeitando nossa casa pro Natal juntos, ia ser mágico. Agora é como se eu tivesse perdido uma parte de mim e do meu futuro, eu realmente queria algo sério com ela, não apenas algo passageiro.</p>
     <p>E eu ainda oro por ela, pela família dela, que dê tudo certo na vida dela, e ainda oro por nós e peço que seja feita a vontade Dele, mas não vou mentir que peço também pra que Ele ouça meu coração. E eu percebi que eu amo ela de corpo e alma, porque eu amei ela antes mesmo de andar de mãos dadas com ela, antes mesmo de abraçar ela, antes mesmo de beijar ela, antes mesmo de tocar ela, eu amei ela por quem ela é, e não vou mentir que ainda amo!!</p>
     <p>Eu aprendi com meus erros e não faria isso de novo, e sei que ela não quer mais nada, e por mais que doa, eu tenho que respeitar a decisão dela.</p>
   </div>
@@ -552,6 +563,12 @@ body.sober .hearts{display:none}
     {name:'A sala onde tudo começou',story:'Foi aqui que eu te vi pela primeira vez.',link:''},
     {name:'Nosso primeiro encontro',story:'Conte aqui como foi esse dia.',link:''},
     {name:'Nosso primeiro beijo',story:'Conte aqui como foi esse dia.',link:''}
+  ];
+  // Áudios da aba Desculpas (os arquivos ficam na mesma pasta do index.html)
+  var VOICES = [
+    {title:'Por que você está vendo isso', src:'desculpa1.m4a'},
+    {title:'Um pedido que eu fiz pra mim', src:'desculpa2.m4a'},
+    {title:'A carta, na minha voz', src:'desculpa-carta.m4a'}
   ];
   var SB_URL = 'https://vdickfvufddvebdciurt.supabase.co';
   var SB_KEY = 'sb_publishable_qHL42zI8O-D-MH-n0uu4oA_ZFl8UHsM';
@@ -667,7 +684,7 @@ body.sober .hearts{display:none}
     b.addEventListener('click', function(){
       Array.prototype.forEach.call(tabs, function(t){ t.setAttribute('aria-selected', t===b); });
       ['hist','mom','lug','son','des'].forEach(function(k){ $('p-'+k).classList.toggle('on', k===b.getAttribute('data-tab')); });
-      var tk = b.getAttribute('data-tab'); document.body.classList.toggle('sober', tk==='des');
+      var tk = b.getAttribute('data-tab'); document.body.classList.toggle('sober', tk==='des'); if(tk==='des'){ loadVoiceMeta(); } else if(typeof voice!=='undefined' && !voice.paused){ voice.pause(); }
       window.scrollTo({top:0,behavior:'auto'});
     });
   });
@@ -1148,6 +1165,45 @@ body.sober .hearts{display:none}
     }
     document.addEventListener('pointerdown', done, true);
   }
+  // ===== áudios da aba Desculpas =====
+  var voice = new Audio(), vcur = -1, vcards = [], vmeta = false;
+  voice.preload = 'metadata';
+  function mmss(x){ if(!isFinite(x)){ return '0:00'; } x = Math.max(0,Math.floor(x)); return Math.floor(x/60)+':'+('0'+(x%60)).slice(-2); }
+  function vreset(i){ var c = vcards[i]; if(!c){ return; } c.el.classList.remove('on'); c.btn.textContent = '▶\uFE0E'; c.bar.value = 0; c.time.textContent = '0:00' + (c.dur ? ' / '+mmss(c.dur) : ''); }
+  (function(){
+    var box = $('voices');
+    VOICES.forEach(function(v,i){
+      var el = document.createElement('div'); el.className = 'vcard';
+      var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'vplay'; btn.textContent = '▶\uFE0E'; btn.setAttribute('aria-label','Ouvir: '+v.title);
+      var info = document.createElement('div'); info.className = 'vinfo';
+      var t = document.createElement('div'); t.className = 'vt'; t.textContent = v.title;
+      var bar = document.createElement('input'); bar.type = 'range'; bar.className = 'vbar'; bar.min = 0; bar.max = 1000; bar.value = 0; bar.setAttribute('aria-label','Posição do áudio');
+      var time = document.createElement('div'); time.className = 'vtime'; time.textContent = '0:00';
+      info.appendChild(t); info.appendChild(bar); info.appendChild(time); el.appendChild(btn); el.appendChild(info); box.appendChild(el);
+      vcards.push({el:el, btn:btn, bar:bar, time:time, dur:0});
+      btn.addEventListener('click', function(){
+        if(vcur===i && !voice.paused){ voice.pause(); return; }
+        if(vcur!==i){ vreset(vcur); vcur = i; voice.src = v.src; }
+        if(playing){ song.pause(); }
+        var r = voice.play(); if(r && r.catch){ r.catch(function(){ time.textContent = 'Não consegui tocar esse áudio.'; }); }
+      });
+      bar.addEventListener('input', function(){ if(vcur===i && voice.duration){ voice.currentTime = bar.value/1000*voice.duration; } });
+    });
+  })();
+  function loadVoiceMeta(){
+    if(vmeta){ return; } vmeta = true;
+    VOICES.forEach(function(v,i){
+      var a = new Audio(); a.preload = 'metadata';
+      a.addEventListener('loadedmetadata', function(){ vcards[i].dur = a.duration; if(vcur!==i){ vreset(i); } });
+      a.src = v.src;
+    });
+  }
+  voice.addEventListener('play', function(){ var c = vcards[vcur]; if(c){ c.el.classList.add('on'); c.btn.textContent = '❚❚'; } });
+  voice.addEventListener('pause', function(){ var c = vcards[vcur]; if(c){ c.btn.textContent = '▶\uFE0E'; } });
+  voice.addEventListener('timeupdate', function(){ var c = vcards[vcur]; if(c && voice.duration){ c.bar.value = Math.round(voice.currentTime/voice.duration*1000); c.time.textContent = mmss(voice.currentTime)+' / '+mmss(voice.duration); } });
+  voice.addEventListener('ended', function(){ var i = vcur; vreset(i); });
+  voice.addEventListener('error', function(){ var c = vcards[vcur]; if(c){ c.time.textContent = 'Não encontrei esse áudio.'; c.btn.textContent = '▶\uFE0E'; c.el.classList.remove('on'); } });
+  song.addEventListener('play', function(){ if(!voice.paused){ voice.pause(); } });
 })();
 </script>
 </body>
